@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Design tokens -> Tailwind utilities
+   e.g. bg-white-10-4, text-primary-14, border-white-20-15 */
+@theme {
+  --color-white-1: rgb(255, 255, 255);
+  --color-white-60-2: rgba(255, 255, 255, 0.6);
+  --color-white-70-3: rgba(255, 255, 255, 0.7);
+  --color-white-10-4: rgba(255, 255, 255, 0.1);
+  --color-light-15-5: rgba(229, 229, 229, 0.15);
+  --color-white-75-6: rgba(255, 255, 255, 0.75);
+  --color-dark-7: rgb(42, 35, 30);
+  --color-white-64-8: rgba(255, 255, 255, 0.64);
+  --color-taupe-9: rgb(207, 198, 188);
+  --color-secondary-10: rgb(106, 99, 94);
+  --color-cream-11: rgb(240, 235, 229);
+  --color-black-12: rgb(0, 0, 0);
+  --color-white-30-13: rgba(255, 255, 255, 0.3);
+  --color-primary-14: rgb(30, 23, 18);
+  --color-white-20-15: rgba(255, 255, 255, 0.2);
+  --color-light-10-16: rgba(247, 244, 240, 0.1);
+  --color-primary-17: rgb(161, 77, 8);
+  --color-star-18: rgb(255, 153, 10);
+  --color-primary-dark-19: rgb(140, 68, 8);
+  --color-white-50-20: rgba(255, 255, 255, 0.5);
+
+  /* responsive type scale -> text-hero, text-lead */
+  --text-hero: clamp(2.5rem, 1.4rem + 4.8vw, 4.5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.05em;
+  --text-lead: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+  --text-lead--line-height: 1.35;
 }
 
+/* fonts loaded in layout.jsx -> font-sans, font-serif */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-cream-11 font-sans text-primary-14 antialiased;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  button {
+    cursor: pointer;
+  }
 }
