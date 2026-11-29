@@ -37,7 +37,7 @@
   --text-statement--letter-spacing: -0.05em;
 
   /* marquee scroll -> animate-marquee */
-  --animate-marquee: marquee 35s linear infinite;
+  --animate-marquee: marquee 12s linear infinite;
   @keyframes marquee {
     to {
       transform: translateX(-50%);
