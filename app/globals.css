@@ -30,6 +30,19 @@
   --text-hero--letter-spacing: -0.05em;
   --text-lead: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
   --text-lead--line-height: 1.35;
+
+  /* statement section text -> text-statement */
+  --text-statement: clamp(1.75rem, 0.9rem + 3vw, 3.75rem);
+  --text-statement--line-height: 1.15;
+  --text-statement--letter-spacing: -0.05em;
+
+  /* marquee scroll -> animate-marquee */
+  --animate-marquee: marquee 35s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* fonts loaded in layout.jsx -> font-sans, font-serif */
