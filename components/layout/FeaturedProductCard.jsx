@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import Button from "../ui/Button";
+import Button from "@/components/ui/Button";
 
+/* Width is controlled by the parent wrapper; the card fills it. */
 export default function FeaturedProductCard({
   product,
   viewHref = "#collection-section",
@@ -13,10 +14,10 @@ export default function FeaturedProductCard({
 
   return (
     <article
-      className={`w-full rounded-3xl border border-white-20-15 bg-white-10-4 p-4 text-white-1 backdrop-blur-2xl lg:max-w-84 ${className}`}
+      className={`w-full rounded-3xl border border-white-20-15 bg-white-10-4 p-3 text-white-1 backdrop-blur-2xl sm:p-4 ${className}`}
     >
-      <div className="flex items-center gap-4">
-        <div className="relative size-20 flex-none overflow-hidden rounded-2xl">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <div className="relative size-16 flex-none overflow-hidden rounded-xl sm:size-20 sm:rounded-2xl">
           <Image
             src={image}
             alt={name}
@@ -27,23 +28,23 @@ export default function FeaturedProductCard({
         </div>
 
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h3 className="text-[22px] leading-tight font-medium tracking-[-0.03em]">
+          <h3 className="text-lg leading-tight font-medium tracking-[-0.03em] sm:text-[22px]">
             {name}
           </h3>
           <span className="text-xs font-medium tracking-wide text-white-60-2 uppercase">
             {category}
           </span>
-          <span className="mt-1 text-xl font-semibold tracking-tight">
+          <span className="mt-0.5 text-lg font-semibold tracking-tight sm:mt-1 sm:text-xl">
             ${price.toLocaleString("en-US")}
           </span>
         </div>
       </div>
 
-      <p className="mt-4 text-[15px] tracking-tight text-white-75-6">
+      <p className="mt-3 text-sm tracking-tight text-white-75-6 sm:mt-4 sm:text-[15px]">
         {tagline}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <div className="mt-3 flex gap-2 sm:mt-4 sm:gap-2.5">
         <Button
           variant="light"
           size="sm"

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-const base = `inline-flex items-center justify-center gap-5 rounded-full font-medium tracking-tight whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white-1`;
+const base =
+  "inline-flex items-center justify-center rounded-full font-medium tracking-tight whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white-1";
 
 const variants = {
   glass:
@@ -10,8 +11,8 @@ const variants = {
 };
 
 const sizes = {
-  sm: "h-12 px-7 text-[15px]",
-  md: "h-16 px-7 text-[17px]",
+  sm: "h-12 text-sm sm:text-[15px]",
+  md: "h-16 text-[17px]",
 };
 
 export default function Button({
@@ -20,14 +21,27 @@ export default function Button({
   variant = "light",
   size = "md",
   icon,
+  collapseLabel = false,
   className = "",
   ...props
 }) {
+  let padding;
+  if (!icon) {
+    padding = size === "sm" ? "px-5 sm:px-7" : "px-7";
+  } else if (collapseLabel) {
+    padding = "p-2 lg:pl-7";
+  } else {
+    padding = size === "sm" ? "pl-5 pr-2 sm:pl-7" : "pl-7 pr-2";
+  }
+
+  const gap = collapseLabel ? "gap-0 lg:gap-5" : "gap-5";
+
   const classes = [
     base,
     variants[variant],
     sizes[size],
-    icon ? "pr-2" : "",
+    padding,
+    gap,
     className,
   ]
     .filter(Boolean)
@@ -35,7 +49,9 @@ export default function Button({
 
   const content = (
     <>
-      <span>{children}</span>
+      <span className={collapseLabel ? " sr-only lg:not-sr-only" : ""}>
+        {children}
+      </span>
       {icon && (
         <span
           aria-hidden="true"
