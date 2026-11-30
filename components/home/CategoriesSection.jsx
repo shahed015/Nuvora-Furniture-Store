@@ -17,14 +17,14 @@ const categories = [
 /* md+: stair-step offset per column, repeated on the 2nd row
    (row 2 uses negative margins so the stagger stays aligned per column) */
 const offsets = [
-  "",
-  "md:mt-5",
-  "md:mt-10",
-  "md:mt-15",
-  "md:-mt-15",
-  "md:-mt-10",
-  "md:-mt-5",
-  "",
+  "md:mt-0 lg:mt-0",
+  "md:mt-8 lg:mt-5",
+  "md:-mt-8 lg:mt-10",
+  "md:mt-0 lg:mt-15",
+  "md:-mt-8 lg:-mt-15",
+  "md:mt-0 lg:-mt-10",
+  "md:-mt-8 lg:-mt-5",
+  "md:mt-0 lg:mt-0",
 ];
 
 function CategoryCard({ name, image, className = "" }) {
@@ -39,10 +39,13 @@ function CategoryCard({ name, image, className = "" }) {
         sizes="(min-width: 768px) 25vw, 100vw"
         className="object-cover"
       />
-      <div className="absolute right-0 bottom-0 flex w-[54%] items-center rounded-tl-3xl bg-cream-11 py-3 pl-4 md:py-3.5 md:pl-5">
-        <span className="inline-flex items-center gap-1 text-xs font-medium tracking-tight whitespace-nowrap text-primary-17 uppercase md:text-[13px] xl:text-sm">
+      <div className="absolute right-0 bottom-0 flex w-fit max-w-full min-w-[54%] items-center rounded-tl-2xl bg-cream-11 py-2.5 pr-3 pl-3.5 lg:rounded-tl-3xl lg:py-3.5 lg:pr-5 lg:pl-5">
+        <span className="inline-flex items-center gap-1 text-[11px] font-medium tracking-tight whitespace-nowrap text-primary-17 uppercase sm:text-xs lg:text-[13px] xl:text-sm">
           View {name}
-          <HiArrowLongRight aria-hidden="true" className="text-base" />
+          <HiArrowLongRight
+            aria-hidden="true"
+            className="text-sm lg:text-base"
+          />
         </span>
       </div>
     </article>
@@ -82,7 +85,7 @@ export default function CategoriesSection() {
       </div>
 
       {/* grid */}
-      <div className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-4 md:gap-x-4 md:gap-y-12 lg:gap-x-5">
+      <div className="mt-10 grid grid-cols-1 gap-4 md:mt-14 md:grid-cols-2 md:gap-x-5 md:gap-y-12 lg:grid-cols-4">
         {categories.map((item, i) => (
           <CategoryCard key={item.name} {...item} className={offsets[i]} />
         ))}
