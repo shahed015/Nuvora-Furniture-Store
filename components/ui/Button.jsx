@@ -11,6 +11,7 @@ const variants = {
 };
 
 const sizes = {
+  xs: "h-10 text-sm",
   sm: "h-12 text-sm sm:text-[15px]",
   md: "h-16 text-[17px]",
 };
@@ -27,7 +28,7 @@ export default function Button({
 }) {
   let padding;
   if (!icon) {
-    padding = size === "sm" ? "px-5 sm:px-7" : "px-7";
+    padding = size === "xs" ? "px-5" : size === "sm" ? "px-5 sm:px-7" : "px-7";
   } else if (collapseLabel) {
     padding = "p-2 lg:pl-7";
   } else {

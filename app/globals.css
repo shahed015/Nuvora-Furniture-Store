@@ -36,6 +36,11 @@
   --text-statement--line-height: 1.15;
   --text-statement--letter-spacing: -0.05em;
 
+  /* section heading -> text-section */
+  --text-section: clamp(2rem, 1.2rem + 2.6vw, 3.5rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.04em;
+
   /* marquee scroll -> animate-marquee */
   --animate-marquee: marquee 12s linear infinite;
   @keyframes marquee {
