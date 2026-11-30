@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 export default function FeaturedProductCard({
   product,
   viewHref = "#collection-section",
+  viewLabel = "View Products",
   onAddToCart,
   className = "",
 }) {
