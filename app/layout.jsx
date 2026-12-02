@@ -17,7 +17,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata = {
-  title: "XIAING — Furniture, considered",
+  title: "Nuvora-Furniture-Store",
   description:
     "Solid timber, honest joinery, and forms made to outlast trends.",
 };
