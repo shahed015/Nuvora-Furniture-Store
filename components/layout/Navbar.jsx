@@ -14,7 +14,7 @@ const links = [
   { label: "Furnitures", href: "/#categories-section" },
   { label: "Craft", href: "/#craft-section" },
   { label: "Blogs", href: "/#blogs-section" },
-  { label: "Contact", href: "/#newsletter-section" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /* 44px row + 2 x 10px padding + 2px border */
@@ -80,7 +80,7 @@ export default function Navbar() {
         initial={false}
         animate={{ height: open ? panelHeight : BAR_HEIGHT }}
         transition={pick(reduceMotion, transitions.base)}
-        className={`mx-auto flex max-w-250 flex-col overflow-hidden rounded-[2rem] border transition-colors duration-300 md:rounded-full ${textTone} ${surface}`}
+        className={`mx-auto flex max-w-240 flex-col overflow-hidden rounded-[2rem] border transition-colors duration-300 md:rounded-full ${textTone} ${surface}`}
       >
         {/* top row */}
         <div className="flex flex-none items-center justify-between p-2.5 md:grid md:grid-cols-[1fr_auto_1fr]">
