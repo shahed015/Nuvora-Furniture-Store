@@ -75,12 +75,15 @@ export default function Navbar() {
     : "hover:text-secondary-10";
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-4 z-50 px-4">
+    <header
+      ref={headerRef}
+      className="fixed inset-x-0 top-2.5 z-50 px-3 md:px-4"
+    >
       <motion.div
         initial={false}
         animate={{ height: open ? panelHeight : BAR_HEIGHT }}
         transition={pick(reduceMotion, transitions.base)}
-        className={`mx-auto flex max-w-240 flex-col overflow-hidden rounded-[2rem] border transition-colors duration-300 md:rounded-full ${textTone} ${surface}`}
+        className={`mx-auto flex max-w-240 flex-col overflow-hidden rounded-4xl border transition-colors duration-300 md:rounded-full ${textTone} ${surface}`}
       >
         {/* top row */}
         <div className="flex flex-none items-center justify-between p-2.5 md:grid md:grid-cols-[1fr_auto_1fr]">
