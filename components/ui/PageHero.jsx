@@ -93,12 +93,13 @@ export default function PageHero({
   align = "center",
   size = "default",
   divider = true,
+  bottomClassName,
   containerClassName = "max-w-220",
   children,
 }) {
   const centered = align === "center";
   const s = SIZES[size] ?? SIZES.default;
-  const bottom = divider ? "pb-10 md:pb-20" : "pb-12";
+  const bottom = bottomClassName ?? (divider ? "pb-10 md:pb-20" : "pb-12");
 
   return (
     <section
