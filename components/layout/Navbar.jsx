@@ -10,10 +10,10 @@ import useNavTheme from "@/hook/useNavTheme";
 import { fadeUp, iconSwap, pick, stagger, transitions } from "@/lib/motion";
 
 const links = [
-  { label: "Shop", href: "/#collection-section" },
-  { label: "Furnitures", href: "/#categories-section" },
+  { label: "Shop", href: "/collection" },
+  { label: "Furnitures", href: "/collection" },
   { label: "Craft", href: "/#craft-section" },
-  { label: "Blogs", href: "/#blogs-section" },
+  { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];
 
