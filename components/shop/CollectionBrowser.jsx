@@ -19,9 +19,21 @@ const priceOptions = PRICE_RANGES.map(({ id, label }) => ({ id, label }));
 const groupLabel =
   "text-[11px] font-semibold tracking-[0.06em] text-secondary-10 uppercase";
 
-/* Below lg: a horizontally scrolling row of chips.
-   lg and up: a vertical list with an orange dash on the active item. */
-function FilterGroup({ title, options, value, onChange, showCount = false }) {
+/**
+ * One filter group, two looks:
+ *   below lg : pill chips that wrap onto new rows (no scrolling)
+ *   lg+      : vertical list, orange dash on the active item
+ *
+ * compact: slightly smaller chips (used for the price filter)
+ */
+function FilterGroup({
+  title,
+  options,
+  value,
+  onChange,
+  showCount = false,
+  compact = false,
+}) {
   return (
     <div>
       <p className={groupLabel}>{title}</p>
@@ -29,7 +41,7 @@ function FilterGroup({ title, options, value, onChange, showCount = false }) {
       <div
         role="group"
         aria-label={title}
-        className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 scrollbar-none md:-mx-10 md:px-10 lg:mx-0 lg:mt-4 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden"
+        className="mt-3 flex flex-wrap gap-2 lg:mt-4 lg:flex-col lg:gap-0"
       >
         {options.map((option) => {
           const active = option.id === value;
@@ -40,7 +52,9 @@ function FilterGroup({ title, options, value, onChange, showCount = false }) {
               type="button"
               aria-pressed={active}
               onClick={() => onChange(option.id)}
-              className={`flex shrink-0 items-center justify-between gap-3 rounded-full border px-4 py-2 text-[15px] tracking-[-0.01em] whitespace-nowrap transition-colors lg:w-full lg:rounded-none lg:border-0 lg:px-0 lg:py-2.5 ${
+              className={`flex items-center gap-2.5 rounded-full border tracking-[-0.01em] whitespace-nowrap transition-colors lg:w-full lg:justify-between lg:rounded-none lg:border-0 lg:px-0 lg:py-2.5 lg:text-[15px] ${
+                compact ? "px-3.5 py-1.5 text-[13px]" : "px-4 py-2 text-sm"
+              } ${
                 active
                   ? "border-primary-17 text-primary-17"
                   : "border-taupe-9/60 text-primary-14 hover:text-primary-17"
@@ -50,14 +64,14 @@ function FilterGroup({ title, options, value, onChange, showCount = false }) {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="hidden h-0.75 w-4 bg-primary-17 lg:block"
+                    className="hidden h-[3px] w-4 bg-primary-17 lg:block"
                   />
                 )}
                 {option.label}
               </span>
 
               {showCount && (
-                <span className="text-[13px] text-[#87817B]">
+                <span className="text-xs text-[#87817B] lg:text-[13px]">
                   {option.count}
                 </span>
               )}
@@ -87,9 +101,14 @@ export default function CollectionBrowser() {
 
   return (
     <section id="collection-section" className="px-4 pb-24 md:px-10 md:pb-32">
-      <div className="grid gap-8 lg:grid-cols-[236px_1fr] lg:items-start lg:gap-12">
+      {/* grid-cols-1 + minmax(0,1fr) + min-w-0 stop wide children (the scrolling
+          chip rows) from stretching the whole page on small screens */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[236px_minmax(0,1fr)] lg:items-start lg:gap-12">
         {/* filters */}
-        <aside aria-label="Filter products" className="lg:sticky lg:top-28">
+        <aside
+          aria-label="Filter products"
+          className="min-w-0 lg:sticky lg:top-28"
+        >
           <input
             type="search"
             value={query}
@@ -109,24 +128,25 @@ export default function CollectionBrowser() {
             />
           </div>
 
-          <div className="mt-6 lg:mt-13">
+          <div className="mt-5 border-t border-taupe-9/60 pt-5 lg:mt-13 lg:border-0 lg:pt-0">
             <FilterGroup
               title="Price"
               options={priceOptions}
               value={priceId}
               onChange={setPriceId}
+              compact
             />
           </div>
         </aside>
 
         {/* products */}
-        <div>
+        <div className="min-w-0">
           <p aria-live="polite" className="sr-only">
             {results.length} {results.length === 1 ? "piece" : "pieces"} shown
           </p>
 
           {results.length > 0 ? (
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((product, i) => (
                 <ProductCard
                   key={product.slug}
