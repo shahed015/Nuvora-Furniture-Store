@@ -64,7 +64,7 @@ function FilterGroup({
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="hidden h-[3px] w-4 bg-primary-17 lg:block"
+                    className="hidden h-0.75 w-4 bg-primary-17 lg:block"
                   />
                 )}
                 {option.label}
